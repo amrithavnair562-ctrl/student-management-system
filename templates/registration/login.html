@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block unauthenticated_content %}
+<div class="login-page">
+  <div class="login-card">
+    <a class="brand login-brand" href="#"><span class="brand-mark">C</span><span>CampusDesk<small>STUDENT PORTAL</small></span></a>
+    <div class="login-heading"><span class="eyebrow">WELCOME BACK</span><h1>Sign in to your account</h1><p>Manage students, courses, and enrollments.</p></div>
+    {% if form.errors %}<div class="alert alert-danger">Your username or password was not recognized. Please try again.</div>{% endif %}
+    {% if messages %}{% for message in messages %}<div class="alert alert-info">{{ message }}</div>{% endfor %}{% endif %}
+    <form method="post">{% csrf_token %}
+      {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="field-error">{{ field.errors|striptags }}</div>{% endif %}</div>{% endfor %}
+      <button class="btn btn-primary w-100 login-submit" type="submit">Sign in <span>→</span></button>
+      <input type="hidden" name="next" value="{{ next }}">
+    </form>
+    <div class="login-foot">Authorized administrators only</div>
+  </div>
+  <div class="login-decoration"><div class="decoration-circle"></div><div class="decoration-content"><span>YOUR CAMPUS,<br>IN GOOD HANDS.</span><p>A simpler way to keep your student community organized.</p></div></div>
+</div>
+{% endblock %}

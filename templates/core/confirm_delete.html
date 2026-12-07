@@ -1,0 +1,6 @@
+{% extends "core/base.html" %}
+{% block title %}Delete {{ item_type }}{% endblock %}{% block breadcrumb %}Delete {{ item_type }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">CONFIRM ACTION</span><h1>Delete {{ item_type }}</h1><p>This action cannot be undone.</p></div></div>
+<section class="panel confirm-panel"><div class="confirm-icon">!</div><h2>Are you sure?</h2><p>Delete <strong>{{ object }}</strong>?{% if item_type != "enrollment" %} Related enrollments will also be deleted.{% endif %}</p><form method="post">{% csrf_token %}<div class="form-actions"><a href="{% url cancel_url %}" class="btn btn-outline-secondary">Cancel</a><button class="btn btn-danger" type="submit">Yes, delete {{ item_type }}</button></div></form></section>
+{% endblock %}
